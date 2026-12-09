@@ -20,6 +20,18 @@ Break big tasks into small ones. Spawn agents to work in parallel. Learn from wh
 
 ---
 
+## ⚠️ Git safety: read before you run it
+
+Swarm runs git itself, from the plugin process. Your agent host's permission rules (for example OpenCode's bash and git deny lists) do not apply to it.
+
+- `hive_sync`, which `swarm_complete` also calls, commits `.hive/` to your **main repository** and runs `git push` with no confirmation.
+- With auto-pull on (the default for `hive_sync`), it first runs `git stash push -u`, which takes your uncommitted and untracked files, then `git pull --rebase` and `git stash pop`. If the pop fails, your changes are left in the stash. Recover them with `git stash list` and look for `hive_sync: auto-stash before pull`.
+- `swarm setup` renames `~/.config/opencode/skills` to `skill` (see [#190](https://github.com/joelhooks/swarm-tools/issues/190)).
+
+Use it in a clean checkout, or one whose work is already committed, on a branch you're happy to have pushed. See [#173](https://github.com/joelhooks/swarm-tools/issues/173).
+
+---
+
 ## Installation
 
 ### OpenCode

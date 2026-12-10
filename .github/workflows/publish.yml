@@ -132,7 +132,7 @@ jobs:
 
       - name: Create and publish versions
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
           version: bun run ci:version
           commit: ${{ steps.final_title.outputs.title }}
